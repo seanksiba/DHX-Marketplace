@@ -1,0 +1,199 @@
+/* --- Main Layout --- */
+.product-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 450px; /* Gallery + Purchase Column */
+    gap: 60px;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 10px;
+}
+
+/* --- Gallery Styling --- */
+.main-display-frame { position: relative; }
+.main-display-frame img { width: 100%; height: auto; display: block; }
+.wishlist-toggle {
+    position: absolute; top: 15px; right: 15px;
+    background: none; border: none; cursor: pointer;
+}
+.wishlist-toggle.is-active svg { fill: #d0021b; stroke: #d0021b; }
+
+/* --- Details Table (The "Word" alignment) --- */
+.details-table {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* --- Responsive (Mobile View) --- */
+@media (max-width: 768px) {
+    .product-grid-container {
+        grid-template-columns: 1fr; /* Stacks column on mobile */
+    }
+    .carousel-track {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        scroll-snap-type: x mandatory;
+    }
+    .mini-card { flex: 0 0 160px; } /* Horizontal scrollable */
+}
+
+.lightbox {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox img { max-width: 90%; max-height: 80%; }
+
+.close-lightbox {
+    position: absolute; top: 20px; right: 30px;
+    font-size: 40px; color: white; cursor: pointer;
+}
+
+.nav-arrow {
+    background: none; border: 1px solid white; color: white;
+    padding: 10px 20px; cursor: pointer; margin: 0 20px;
+}
+
+/* Ensure the carousel track is flexible */
+.seller-carousel-wrapper {
+    margin-top: 30px;
+    padding: 0 10px;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    /* This makes it snap perfectly on mobile */
+    scroll-snap-type: x mandatory;
+}
+
+.mini-card {
+    flex: 0 0 160px; /* Forces cards to stay small on mobile */
+    scroll-snap-align: start;
+    cursor: pointer;
+}
+    /* CTA Button Consistency */
+    .cta-button {
+        display: inline-block;
+        background-color: #d4a017; /* Matches your gold button */
+        color: #fff;
+        padding: 12px 30px;
+        text-decoration: none;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+    .cta-button:hover { background-color: #b38612; color: #fff; }
+
+    .cancel-button {
+        display: inline-block;
+        background-color: #000;
+        color: #fff;
+        padding: 12px 30px;
+        text-decoration: none;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: none;
+        cursor: pointer;
+    }
+
+.cta-button, .cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0; /* Ensures the sharp DHX look */
+    text-align: center;
+    min-width: 150px;
+}
+
+/* Unified Account Page Button Style */
+.account-action-btn {
+    display: block;
+    width: 60%;
+    padding: 15px;
+    background-color: #333; /* Matches your dark grey button color */
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background 0.3s ease;
+}
+
+.account-action-btn:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+.product-card-price {
+    margin-bottom: 0 !important; 
+    padding-bottom: 0 !important;
+}
+
+.product-card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.product-card .actions {
+    margin-top: auto; 
+    padding-top: 10px;
+}
+
+.product-card h3 {
+    height: 45px;      
+    overflow: hidden;   
+    margin: 10px 0;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+/* Ensure the grid is consistent */
+.product-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columns */
+    gap: 20px;
+}
+
+/* Force every card to the same height */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Ensures all cards match their container */
+    min-height: 450px; /* Adjust this to your desired standard height */
+    padding: 5px;
+    border: 1px solid #eee;
+}
+
+/* Force image to take a fixed space */
+.product-card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.product-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
